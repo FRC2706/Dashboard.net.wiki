@@ -27,3 +27,12 @@ Note that the modes are sent to the robot as soon as they are received, so that 
 2. Robot receives selected sides and sends Json encodes dictionary for that side --> {"m1" : "mode 1", "m2" : "mode 2", "m3", "mode 3"} is put to `SmartDashboard/autonomous/auto_modes`
 3. Dashboard receives autonomous modes and displays them to the user. Sends the top three prioritized modes immediately to the key `SmartDashboard/autonomous/selected_modes`
 4. If the user changes the order of the modes, they are sent again.
+
+# Logging
+The dashboard is able to record the robot logs being sent onto Networktables.
+
+In order to save logs, the option needs to be enabled in the dashboard (option is in bottom left of dashboard).
+
+Logs from the robot are sent to networktables under `logging-level/Value`. Then, once the boolean at `logging-level/save` is set to true, the logs are saved and `logging-level/Value` and `logging-level/save` are reset to an empty byte array and false respectively. 
+
+Once the logs have been saved, they can be viewed by entering the dashboard, opening up the overflow and pressing "Explore Logs"
